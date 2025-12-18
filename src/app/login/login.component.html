@@ -1,0 +1,34 @@
+<div class="login-container">
+    <div class="login-card">
+        <h2 class="login-title">AMS Login</h2>
+
+        <form #loginForm="ngForm" (ngSubmit)="login()">
+
+            <div *ngIf="!loginValid" class="error-message">
+                Incorrect email or password
+            </div>
+
+            <div class="input-group">
+                <mat-icon class="input-icon">email</mat-icon>
+                <input type="email" [(ngModel)]="user.email" name="email" placeholder="Email" required>
+            </div>
+
+            <div class="input-group">
+                <mat-icon class="input-icon">lock</mat-icon>
+                <input type="password" [(ngModel)]="user.password" name="password" placeholder="Password" required>
+            </div>
+
+            <button type="submit" class="login-btn" [disabled]="!loginForm.form.valid || loading">
+                <span *ngIf="!loading">Login</span>
+                <mat-progress-spinner *ngIf="loading" diameter="20" color="accent"
+                    mode="indeterminate"></mat-progress-spinner>
+            </button>
+
+            <p class="signup-text">
+                Don't have an account?
+                <button type="button" class="signup-btn" (click)="goToRegister()">Sign Up</button>
+            </p>
+
+        </form>
+    </div>
+</div>

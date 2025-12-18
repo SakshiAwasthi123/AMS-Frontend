@@ -1,0 +1,43 @@
+<div class="top-navbar">
+    <div class="navbar-title">AMS Dashboard</div>
+    <button class="logout-btn" (click)="logout()">Logout</button>
+</div>
+
+<div class="dashboard-container">
+    <div class="welcome-card">
+        <h2 class="welcome-title">Welcome Back, {{ loggedInUser }}!</h2>
+        <p class="welcome-subtitle">Here’s a quick summary of your dashboard</p>
+    </div>
+
+    <div class="users-card">
+        <h3>All Registered Users</h3>
+
+        <p *ngIf="isLoading">Loading users...</p>
+
+        <p *ngIf="errorMessage" style="color: red;">
+            {{ errorMessage }}
+        </p>
+
+        <table *ngIf="!isLoading && users.length > 0" border="1" cellpadding="8">
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Username</th>
+                    <th>Email</th>
+                    <th>Role</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                <tr *ngFor="let u of users">
+                    <td>{{ u.id }}</td>
+                    <td>{{ u.username }}</td>
+                    <td>{{ u.email }}</td>
+                    <td>{{ u.role }}</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <p *ngIf="!isLoading && users.length === 0">No users found.</p>
+    </div>
+</div>
